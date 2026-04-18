@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Space for Beginners</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Exo+2:ital,wght@0,100;0,300;0,400;0,500;1,300&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- SOLAR SYSTEM LOADER -->
+    <div id="loader">
+      <div id="solar-loader">
+        <div class="loader-sun"></div>
+
+        <!-- Mercury -->
+        <div
+          class="loader-orbit"
+          style="width: 70px; height: 70px; animation-duration: 3s"
+        >
+          <div
+            class="loader-planet"
+            style="
+              width: 5px;
+              height: 5px;
+              background: #b5b5b5;
+              margin-left: -2.5px;
+            "
+          ></div>
+        </div>
+        <!-- Venus -->
+        <div
+          class="loader-orbit"
+          style="width: 100px; height: 100px; animation-duration: 5s"
+        >
+          <div
+            class="loader-planet"
+            style="
+              width: 7px;
+              height: 7px;
+              background: #f5d76e;
+              margin-left: -3.5px;
+            "
+          ></div>
+        </div>
+        <!-- Earth -->
+        <div
+          class="loader-orbit"
+          style="width: 135px; height: 135px; animation-duration: 8s"
+        >
+          <div
+            class="loader-planet"
+            style="
+              width: 7px;
+              height: 7px;
+              background: #4fc3f7;
+              margin-left: -3.5px;
+            "
+          ></div>
+        </div>
+        <!-- Mars -->
+        <div
+          class="loader-orbit"
+          style="width: 168px; height: 168px; animation-duration: 12s"
+        >
+          <div
+            class="loader-planet"
+            style="
+              width: 6px;
+              height: 6px;
+              background: #ef6c00;
+              margin-left: -3px;
+            "
+          ></div>
+        </div>
+        <!-- Jupiter -->
+        <div
+          class="loader-orbit"
+          style="width: 210px; height: 210px; animation-duration: 18s"
+        >
+          <div
+            class="loader-planet"
+            style="
+              width: 12px;
+              height: 12px;
+              background: #c8a96e;
+              margin-left: -6px;
+              top: -6px;
+            "
+          ></div>
+        </div>
+        <!-- Saturn -->
+        <div
+          class="loader-orbit"
+          style="width: 252px; height: 252px; animation-duration: 26s"
+        >
+          <div
+            class="loader-planet"
+            style="
+              width: 10px;
+              height: 10px;
+              background: #e8d5a3;
+              margin-left: -5px;
+              top: -5px;
+            "
+          ></div>
+        </div>
+        <!-- Uranus -->
+        <div
+          class="loader-orbit"
+          style="width: 286px; height: 286px; animation-duration: 36s"
+        >
+          <div
+            class="loader-planet"
+            style="
+              width: 8px;
+              height: 8px;
+              background: #7de8e8;
+              margin-left: -4px;
+              top: -4px;
+            "
+          ></div>
+        </div>
+        <!-- Neptune -->
+        <div
+          class="loader-orbit"
+          style="width: 316px; height: 316px; animation-duration: 48s"
+        >
+          <div
+            class="loader-planet"
+            style="
+              width: 8px;
+              height: 8px;
+              background: #5c6bc0;
+              margin-left: -4px;
+              top: -4px;
+            "
+          ></div>
+        </div>
+      </div>
+      <div id="loader-label">Entering the Solar System</div>
+    </div>
+
+    <!-- HYPERSPACE TRANSITION -->
+    <div id="hyperspace">
+      <canvas id="hyperspace-canvas"></canvas>
+      <div class="intro-logo">Space / Beginners</div>
+    </div>
+
+    <!-- Trail canvas for cursor particles -->
+    <canvas id="trail-canvas"></canvas>
+
+    <!-- Star cursor (replaces old cursor divs) -->
+    <div class="cursor-star" id="cursor-star"></div>
+
+    <!-- ==========================================
+       NAVIGATION
+  =========================================== -->
+    <nav id="main-nav">
+      <a href="#" class="nav-logo"> Space <span>/</span> Beginners </a>
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#planets">Planets</a></li>
+        <li><a href="#">Solar System</a></li>
+        <li><a href="#">Moon Phases</a></li>
+        <li><a href="#">Live Data</a></li>
+        <li><a href="#">Quiz</a></li>
+      </ul>
+    </nav>
+
+    <!-- ==========================================
+       HERO SECTION
+       What the user sees first. Must be perfect.
+  =========================================== -->
+    <section id="hero">
+      <!-- Canvas is populated by JS below -->
+      <canvas id="star-canvas"></canvas>
+
+      <!-- Layered overlays for depth -->
+      <div class="hero-vignette"></div>
+      <div class="hero-fade"></div>
+
+      <!-- Main content -->
+      <div class="hero-content">
+        <div class="hero-eyebrow">Explore the Universe</div>
+
+        <h1 class="hero-title" id="hero-title">
+          <span class="title-word" data-word="SPACE"
+            ><span class="accent"></span></span
+          ><br />
+          <span class="title-word" data-word="FOR"></span><br />
+          <span class="title-word" data-word="BEGINNERS"></span>
+        </h1>
+        <!-- Astronaut injected by JS -->
+
+        <p class="hero-subtitle-line">The Final Frontier</p>
+
+        <p class="hero-description">
+          An immersive journey through our solar system. Discover planets, track
+          live spacecraft, and understand the cosmos — one fact at a time.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#planets" class="btn-primary">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path
+                d="M6 1L11 6L6 11M1 6H11"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Begin Exploration
+          </a>
+          <a href="#" class="btn-secondary">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <circle
+                cx="6"
+                cy="6"
+                r="5"
+                stroke="currentColor"
+                stroke-width="1"
+              />
+              <path
+                d="M6 4V6.5L7.5 8"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+              />
+            </svg>
+            Live Mission Data
+          </a>
+        </div>
+      </div>
+
+      <!-- Stats bar at bottom of hero -->
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="stat-number">8</span>
+          <span class="stat-label">Planets</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-number">290+</span>
+          <span class="stat-label">Known Moons</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-number">4.6B</span>
+          <span class="stat-label">Years Old</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-number">1 AU</span>
+          <span class="stat-label">Earth–Sun Dist.</span>
+        </div>
+      </div>
+    </section>
+    <!-- ==========================================
+       PLANET EXPLORER SECTION
+  =========================================== -->
+    <section id="planets">
+      <div class="planets-container">
+        <!-- Section header -->
+        <div class="section-header">
+          <div class="section-eyebrow">Solar System</div>
+          <h2 class="section-title">Planet Explorer</h2>
+          <p class="section-description">
+            Eight worlds. Each one a distinct character. Click any planet to
+            reveal its full profile.
+          </p>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="planet-filters">
+          <button class="filter-btn active" data-filter="all">
+            All Planets
+          </button>
+          <button class="filter-btn" data-filter="terrestrial">
+            Terrestrial
+          </button>
+          <button class="filter-btn" data-filter="gas-giant">Gas Giants</button>
+          <button class="filter-btn" data-filter="ice-giant">Ice Giants</button>
+        </div>
+
+        <!-- Planet grid — populated by JS -->
+        <div style="position: relative">
+          <button class="carousel-btn carousel-btn-prev" id="carousel-prev">
+            &#8592;
+          </button>
+          <div class="planet-grid" id="planet-grid"></div>
+          <button class="carousel-btn carousel-btn-next" id="carousel-next">
+            &#8594;
+          </button>
+          <div class="carousel-dots" id="carousel-dots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+       PLANET DETAIL MODAL
+  =========================================== -->
+    <div
+      class="planet-modal-overlay"
+      id="planet-modal"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="planet-modal">
+        <div class="modal-visual" id="modal-visual">
+          <button class="modal-close" id="modal-close" aria-label="Close">
+            &#x2715;
+          </button>
+        </div>
+        <div class="modal-content" id="modal-content"></div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+       JAVASCRIPT
+       Split into clear, documented sections.
+  =========================================== -->
+    <script src="script.js"></script>
+  </body>
+</html>
